@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.lizekun.safari-bookmarks</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>createdby</key>
+	<string>lizekun</string>
+	<key>description</key>
+	<string>Web Bookmarks Plus: search Safari &amp; Chrome bookmarks and open the selected bookmark directly in a browser chosen with Enter or a modifier key.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Web Bookmarks Plus</string>
+	<key>readme</key>
+	<string># Web Bookmarks Plus
+
+## 用法
+
+- `bm`：搜索 Safari 与 Chrome 书签（空格分词，匹配标题 / 文件夹 / URL / 域名）。在书签结果上直接按 Enter 或修饰键即可用对应浏览器打开，不再进入第二级页面。
+- 快捷键 `⌥⌘B`：直接进入书签搜索（可在 Alfred 的 Workflow 编辑器中修改）。
+- 按键映射按「浏览器列表与顺序」中已安装浏览器的顺序自动分配：Enter（↩）用第 1 个；⌥ 第 2 个；⌃ 第 3 个；⌘ 第 4 个；⇧ 第 5 个；fn 第 6 个。结果副标题会显示当前按键对应的浏览器，按住修饰键时副标题会提示对应动作。
+- 未映射的修饰键 + Enter 不会触发打开（strictmods），避免误用默认浏览器打开。
+- 最多直接映射 6 个已安装浏览器；超过 6 个时只映射前 6 个，并在结果末尾提示未映射的浏览器，可在配置中调整顺序。
+- 书签来源：Safari `~/Library/Safari/Bookmarks.plist`（读不到时回退到配置的书签 HTML）与 Chrome `~/Library/Application Support/Google/Chrome/*/Bookmarks`（多 profile）。结果会标注来源，重复 URL 自动合并来源。
+- 只显示本机实际安装的浏览器（自动扫描 Applications）。
+
+## 配置（Workflows → Web Bookmarks Plus → Configure Workflow）
+
+- 浏览器列表与顺序：逗号或空格分隔的浏览器 key，例如 `chrome, safari, arc, edge, firefox, brave, chromium, opera, vivaldi, custom`。已安装的浏览器按列表顺序映射到 Enter（第 1 个即默认浏览器）、⌥、⌃、⌘、⇧、fn；删除某项可隐藏，调整顺序可改变按键映射；未安装的会自动跳过，留空使用默认顺序。
+- 自定义浏览器应用路径：可填一个或多个 `.app` 完整路径（换行或逗号分隔），或已安装应用名 / Bundle ID；只有真实存在或能匹配到已安装应用的项才会加入列表，在上方列表中的 `custom` 占位处展开。
+- 包含阅读列表：默认不包含 Safari 阅读列表。
+- 书签 HTML 回退文件：可选，Safari 导出的书签 HTML。
+
+## 修改关键字 / 快捷键
+
+- 关键字：在 Alfred Workflow 编辑器中双击 `bm` Script Filter，修改 Keyword 即可。
+- 快捷键：双击 `⌥⌘B` Hotkey 触发器，录制新的快捷键即可。
+</string>
+	<key>version</key>
+	<string>1.2.0</string>
+	<key>webaddress</key>
+	<string></string>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>bookmark_browsers</string>
+			<key>label</key>
+			<string>浏览器列表与顺序</string>
+			<key>description</key>
+			<string>按顺序填写要显示的浏览器 key（逗号或空格分隔）：chrome、safari、arc、edge、firefox、brave、chromium、opera、vivaldi、custom（自定义应用占位）。只会显示本机真正安装的浏览器；已安装的按顺序映射到 Enter（第 1 个为默认浏览器）、⌥、⌃、⌘、⇧、fn，最多 6 个；删除某项即可隐藏，调整顺序即可改变按键映射；留空使用默认顺序。</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>chrome, safari, arc, edge, firefox, brave, chromium, opera, vivaldi, custom</string>
+				<key>placeholder</key>
+				<string>chrome, safari, arc, edge, firefox, brave, chromium, custom</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>bookmark_browser_custom</string>
+			<key>label</key>
+			<string>自定义浏览器应用路径（可选）</string>
+			<key>description</key>
+			<string>填写 .app 的完整路径，多个用换行或逗号分隔；只有真实存在或能按名称 / Bundle ID 匹配到已安装应用的项才会加入浏览器列表。可配合上方列表里的 custom 占位调整显示与按键映射顺序，例如 /Applications/Arc.app。</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>/Applications/Arc.app 或 ~/Applications/MyBrowser.app</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>bookmark_include_reading_list</string>
+			<key>label</key>
+			<string>包含阅读列表</string>
+			<key>description</key>
+			<string>默认只列出书签（书签栏 / 书签菜单 / 其他文件夹）。勾选后也会列出 Safari 阅读列表。</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>包含阅读列表</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>filepicker</string>
+			<key>variable</key>
+			<string>bookmark_html_file</string>
+			<key>label</key>
+			<string>书签 HTML 回退文件（可选）</string>
+			<key>description</key>
+			<string>当 Safari 的 Bookmarks.plist 无法读取时，使用 Safari「文件 &gt; 导出 &gt; 书签…」得到的 HTML 文件。留空则自动尝试 ~/Library/Safari/Bookmarks.html。</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>filtermode</key>
+				<integer>2</integer>
+				<key>placeholder</key>
+				<string>~/Desktop/书签.html</string>
+				<key>required</key>
+				<false/>
+			</dict>
+		</dict>
+	</array>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>11</integer>
+				<key>hotmod</key>
+				<integer>1572864</integer>
+				<key>hotstring</key>
+				<string>B</string>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>C4E8B3A1-2D5F-5B77-9A10-8E6D4C2B1F01</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>68</integer>
+				<key>keyword</key>
+				<string>bm</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>正在读取 Safari 与 Chrome 书签…</string>
+				<key>script</key>
+				<string>/usr/bin/python3 "scripts/alfred_search.py" "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>搜索 Safari 与 Chrome 书签；按 Enter 或修饰键直接用对应浏览器打开</string>
+				<key>title</key>
+				<string>搜索 Safari / Chrome 书签</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>AF975A00-825B-505F-8A7D-4F71997EBC03</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 "scripts/open_url.py" "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>BD4DD6D8-4B6F-58EB-956A-FFD7FAFFBE21</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>connections</key>
+	<dict>
+		<key>C4E8B3A1-2D5F-5B77-9A10-8E6D4C2B1F01</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AF975A00-825B-505F-8A7D-4F71997EBC03</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>AF975A00-825B-505F-8A7D-4F71997EBC03</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>BD4DD6D8-4B6F-58EB-956A-FFD7FAFFBE21</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>uidata</key>
+	<dict>
+		<key>C4E8B3A1-2D5F-5B77-9A10-8E6D4C2B1F01</key>
+		<dict>
+			<key>xpos</key>
+			<real>120.0</real>
+			<key>ypos</key>
+			<real>30.0</real>
+			<key>note</key>
+			<string>⌥⌘B: 直接搜索书签</string>
+		</dict>
+		<key>AF975A00-825B-505F-8A7D-4F71997EBC03</key>
+		<dict>
+			<key>xpos</key>
+			<real>360.0</real>
+			<key>ypos</key>
+			<real>160.0</real>
+			<key>note</key>
+			<string>bm: 搜索 Safari / Chrome 书签；↩/⌥/⌃/⌘/⇧/fn 直接选择浏览器</string>
+		</dict>
+		<key>BD4DD6D8-4B6F-58EB-956A-FFD7FAFFBE21</key>
+		<dict>
+			<key>xpos</key>
+			<real>660.0</real>
+			<key>ypos</key>
+			<real>160.0</real>
+			<key>note</key>
+			<string>按 Enter 或修饰键对应的浏览器打开书签</string>
+		</dict>
+	</dict>
+	<key>variablesdontexport</key>
+	<array/>
+</dict>
+</plist>
